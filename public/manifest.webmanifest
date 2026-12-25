@@ -1,0 +1,11 @@
+{
+  "name": "كلمة واحدة — Jedno slovo",
+  "short_name": "كلمة واحدة",
+  "start_url": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#edf3f2",
+  "theme_color": "#172b33",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
