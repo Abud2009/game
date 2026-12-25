@@ -5,14 +5,7 @@ import './App.css'
 
 type Stage = 'ready' | 'secret' | 'active' | 'result'
 type Screen = 'setup' | 'game' | 'winner'
-let stopAudioUrlPromise: Promise<string> | null = null
-function getStopAudioUrl(): Promise<string> {
-  if (!stopAudioUrlPromise) {
-    stopAudioUrlPromise = Promise.all([0, 1, 2, 3, 4].map((i) => fetch(`./sounds/part0${i}.txt`).then((r) => r.text())))
-      .then((parts) => `data:audio/mpeg;base64,${parts.join('').replace(/\s/g, '')}`)
-  }
-  return stopAudioUrlPromise
-}
+const stopAudioUrl = 'https://files.catbox.moe/q4h954.mp3'
 
 const copy = {
   tagline: ['لعبة وصف الكلمات لفرقين', 'Hra popisování slov pro dva týmy'], rulesBtn: ['طريقة اللعب', 'Jak hrát'],
@@ -56,7 +49,7 @@ export function App() {
   function tr(p: string[]) { return langMode === 'cs' ? p[1] : p[0] }
   function Bi({ pair, className = '' }: { pair: string[]; className?: string }) { if (langMode === 'cs') return <span dir="ltr" className={className}>{pair[1]}</span>; if (langMode === 'ar') return <span dir="rtl" className={className}>{pair[0]}</span>; return <span className={`bi ${className}`}><span dir="rtl" className="bi-ar">{pair[0]}</span><span dir="ltr" lang="cs" className="bi-cs">{pair[1]}</span></span> }
   const stopTimeUpSound = useCallback(() => { const a = stopAudioRef.current; if (a) { a.pause(); a.currentTime = 0; stopAudioRef.current = null } setTimeUpSoundPlaying(false) }, [])
-  const playTimeUpSound = useCallback(() => { stopTimeUpSound(); if (!soundOn) return; const a = new Audio(); a.volume = 1; stopAudioRef.current = a; setTimeUpSoundPlaying(true); a.onended = a.onerror = () => { if (stopAudioRef.current === a) stopAudioRef.current = null; setTimeUpSoundPlaying(false) }; getStopAudioUrl().then((u) => { if (stopAudioRef.current !== a) return; a.src = u; return a.play() }).catch(() => setTimeUpSoundPlaying(false)) }, [soundOn, stopTimeUpSound])
+  const playTimeUpSound = useCallback(() => { stopTimeUpSound(); if (!soundOn) return; const a = new Audio(); a.volume = 1; stopAudioRef.current = a; setTimeUpSoundPlaying(true); a.onended = a.onerror = () => { if (stopAudioRef.current === a) stopAudioRef.current = null; setTimeUpSoundPlaying(false) }; a.src = stopAudioUrl; a.play().catch(() => setTimeUpSoundPlaying(false)) }, [soundOn, stopTimeUpSound])
   useEffect(() => { if (screen === 'game' && stage === 'active' && secondsLeft === 0 && !timeUpFiredRef.current) { timeUpFiredRef.current = true; playTimeUpSound() } }, [screen, stage, secondsLeft, playTimeUpSound])
   function prepareRound(index: number, d: WordItem[]) { setWord(d[index % d.length]); setMethod(methodPref === 'random' ? (Math.random() < .5 ? 'pantomime' : 'drawing') : methodPref); setStage('ready'); setSecondsLeft(secondsSetting); setCustomSeconds(String(secondsSetting)); setTimerPaused(false); timeUpFiredRef.current = false; stopTimeUpSound(); setShowActiveWord(false); setRoundWinner(null) }
   function startGame() { stopTimeUpSound(); if (!selectedCats.length) return; const d = buildDeck(selectedCats); setDeck(d); setRoundIndex(0); setScores([0, 0]); prepareRound(0, d); setScreen('game'); window.scrollTo({ top: 0 }) }
