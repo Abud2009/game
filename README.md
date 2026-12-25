@@ -17,6 +17,6 @@ npm run build
 
 ## Publish with GitHub Pages
 
-The deployment workflow is included as `deploy-pages.yml.txt`. GitHub requires the OAuth **workflow** scope to create files inside `.github/workflows`, which the current Kimi GitHub connection does not have.
+GitHub Actions builds and publishes the game through the workflow in `.github/workflows/deploy-pages.yml`.
 
-To activate it, save that file as `.github/workflows/deploy-pages.yml` in the repository (using a GitHub account with workflow permission) and commit it. GitHub Actions will build and publish the game to **https://abud2009.github.io/game/** using HTTPS.
+Public address: https://abud2009.github.io/game/
