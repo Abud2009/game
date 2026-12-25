@@ -17,6 +17,6 @@ npm run build
 
 ## Publish with GitHub Pages
 
-GitHub Actions builds and publishes the game through the workflow in `.github/workflows/deploy-pages.yml`.
+GitHub Pages is enabled. GitHub Actions builds and publishes the game from `.github/workflows/deploy-pages.yml`.
 
 Public address: https://abud2009.github.io/game/
